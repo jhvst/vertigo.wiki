@@ -2,14 +2,16 @@ This article's main purpose is to introduce you how you can design your own fron
 
 By default Vertigo is very minimalistic on the frontend, which makes starting from ground-up with frontend easier. Unless you want to bring new functionality to the program, the files found in `/templates` and `/public` directories will be enough.
 
+All static resources should be placed to `/public`, where they can be then imported on templates by omitting the `/public` from the URL. For example, consider you have `jquery.js` in `/public/js/jquery.js`. On HTML templates you could import the file with `<script src="/js/jquery.js">`.
+
 ## HTML templates
 
 The main template files you may want to edit are `home.tmpl` and `layout.tmpl`. These files determine the HTML structure of you site.
 
 Other template files you may want to edit are:
 
-- `/templates/post/display.tmpl` (rendered when viewing a single post)
-- `/templates/search.tmpl` (rendered when searching posts)
+- `/post/display.tmpl` (rendered when viewing a single post)
+- `/search.tmpl` (rendered when searching posts)
 
 You may also notice that these files make use of Mustache like template language, which actually is Go text/template package. You can read about the iteration syntax and everything else in [here](http://golang.org/pkg/text/template/).
 
@@ -19,12 +21,9 @@ Vertigo comes packaged with two (vanilla) CSS files. The main stylesheet can be 
 
 ## JavaScript
 
-There are no JavaScript libraries which you need to pay attention when editing frontend, because none are shipped with Vertigo. Although you should pay attention to *not* edit the vanilla JavaScript found on templates
+There is one JavaScript library imported to Vertigo, `to-markdown.js` on `/post/edit.tmpl`. Therefore, namespace clashes should not happen.
 
-- `/templates/post/edit.tmpl`
-- `/templates/post/new.tmpl`
-
-because the code is used for backing up your posts to `localStorage`. In addition, some is needed on the HTML editor to move data from `contenteditable` to `textarea` element. Editing these template's JavaScript may break your installation partially.
+You should also pay attention to not edit the vanilla JavaScript found on the `post` templates, because the code is used for backing up your posts to `localStorage`. In addition, some of it is needed for the editors to work properly. Editing the JavaScript may break your installation - at least partially.
 
 ## Data on templates
 
