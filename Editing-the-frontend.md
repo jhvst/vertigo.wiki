@@ -1,8 +1,10 @@
 This article's main purpose is to introduce you how you can design your own frontend for your Vertigo blog.
 
+By default Vertigo is very minimalistic on the frontend, which makes starting from ground-up with frontend easier. Unless you want to bring new functionality to the program, the files found in /templates and /public directories will be enough.
+
 ## HTML templates
 
-By default Vertigo is very minimalistic on the frontend, which makes starting from ground-up with frontend easier. Unless you want to bring new functionality to the program, the files found in /templates and /public directories will be enough. In the /templates directory the main files you may want to edit are `home.tmpl` and `layout.tmpl`. These files determine the HTML structure of you site.
+The main template files you may want to edit are `home.tmpl` and `layout.tmpl`. These files determine the HTML structure of you site.
 
 Other template files you may want to edit are:
 
@@ -13,23 +15,22 @@ You may also notice that these files make use of Mustache like template language
 
 ## Stylesheets
 
-Vertigo comes packaged with two vanilla CSS files. The main stylesheet can be found in [/public/css/style.css](https://github.com/9uuso/vertigo/tree/master/public/css/style.css). The style.css is the global stylesheet loaded on every page, whereas the writing.css is only loaded when writing or editing posts. In most cases you can ignore the writing.css file completely.
+Vertigo comes packaged with two (vanilla) CSS files. The main stylesheet can be found in [/public/css/style.css](https://github.com/9uuso/vertigo/tree/master/public/css/style.css). The style.css is the global stylesheet loaded on every page, whereas the writing.css is only loaded when writing or editing posts. In most cases you can ignore the writing.css file completely.
 
 ## JavaScript
 
-There are no JavaScript libraries vendored with Vertigo, but you can find some vanilla JavaScript and a third-party library in the files of /templates folder. The files containing JavaScript are (as of writing this post):
+There are no JavaScript libraries which you need to pay attention when editing frontend, because none are shipped with Vertigo. Although you should pay attention to *not* edit the vanilla JavaScript found on templates
 
-- /templates/post/display.tmpl
 - /templates/post/edit.tmpl
 - /templates/post/new.tmpl
 
-From these three files the first one has a third party code syntax library called [highlight.js](https://highlightjs.org) linked to it. The two remaining files include vanilla JavaScript, which works as a backup storage for your posts. These two files (`edit.tmpl` and `new.tmpl`) are the ones I do not recommend you to edit as it may break your installation.
+because the code is used for backing up your posts to localStorage. In addition, some is needed on the HTML editor to move data from `contenteditable` to `textarea` element. Editing these template's JavaScript may break your installation partially.
 
-## Using data on templates
+## Data on templates
 
-Most template files expose some kind of structure with them, which you can inspect by inserting {{.}} on top of the template file. Once you know what data structure the template file exposes, you can use it by adding the field name at the end of the dot. For example, on /template/user/index.tmpl, which exposes a `User` structure you can echo the user's name by calling {{.Name}}. There are also some builtin template functions, which few you can find in [template package manual](http://golang.org/pkg/text/template/) under Overview, Functions.
+Most template files expose some kind of data structure with them, which you can inspect by inserting {{.}} on top of the template file. Once you know what data structure the template file exposes, you can use it by adding the field name at the end of the dot. For example, on `/template/user/index.tmpl`, which exposes a `User` structure, you can echo the user's name by calling {{.Name}}. There are also some builtin template functions, which few you can find under `Overview, Functions` in the [template package manual](http://golang.org/pkg/text/template/).
 
-In addition to those functions, there are few more listed on `main.go` file. The helper functions as of now are:
+In addition to those helper functions, there are few more listed on `main.go` file. The helper functions as of now are:
 
 ```
 
@@ -73,7 +74,7 @@ In addition to those functions, there are few more listed on `main.go` file. The
 	}
 ```
 
-You can for example echo page <title> by calling {{title .}} on the /templates/page/display.tmpl page.
+You can for example echo page <title> by calling {{title .}}.
 
 ## Questions?
 
